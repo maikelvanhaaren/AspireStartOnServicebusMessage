@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspireStartOnServicebusMessage.AppHost", "AspireStartOnServicebusMessage.AppHost\AspireStartOnServicebusMessage.AppHost.csproj", "{FBF34AD8-4B91-4DEC-84D2-60EAA5703D62}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp", "ConsoleApp\ConsoleApp.csproj", "{84A6C0EA-4B7B-41CF-A837-9D4C89587911}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FBF34AD8-4B91-4DEC-84D2-60EAA5703D62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FBF34AD8-4B91-4DEC-84D2-60EAA5703D62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FBF34AD8-4B91-4DEC-84D2-60EAA5703D62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FBF34AD8-4B91-4DEC-84D2-60EAA5703D62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84A6C0EA-4B7B-41CF-A837-9D4C89587911}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84A6C0EA-4B7B-41CF-A837-9D4C89587911}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84A6C0EA-4B7B-41CF-A837-9D4C89587911}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84A6C0EA-4B7B-41CF-A837-9D4C89587911}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
