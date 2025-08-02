@@ -7,22 +7,25 @@ namespace AspireStartOnServicebusMessage.AppHost;
 
 public static class WithStartOnMessageExtensions
 {
-    public static IResourceBuilder<ProjectResource> WithStartOnMessage(this IResourceBuilder<ProjectResource> resourceBuilder,
-        IResourceBuilder<AzureServiceBusQueueResource> queueResource)
+    public static IResourceBuilder<T> WithStartOnMessage<T>(this IResourceBuilder<T> resourceBuilder,
+        IResourceBuilder<AzureServiceBusQueueResource> queueResource) where T : IResourceWithWaitSupport
     {
-        resourceBuilder.ApplicationBuilder.Services.AddHostedService(sp => new StartOnMessageBackgroundService(
-            resourceBuilder.Resource,
-            queueResource.Resource,
-            sp.GetRequiredService<ResourceCommandService>()));
-
-        return resourceBuilder
+        resourceBuilder
             .WaitFor(queueResource)
             .WithExplicitStart();
+
+        resourceBuilder.ApplicationBuilder.Services.AddHostedService(sp => 
+            new StartOnMessageBackgroundService<T>(
+                resourceBuilder.Resource,
+                queueResource.Resource,
+                sp.GetRequiredService<ResourceCommandService>()));
+
+        return resourceBuilder;
     }
     
-    private class StartOnMessageBackgroundService(ProjectResource startResource,
+    private class StartOnMessageBackgroundService<T>(T startResource,
         AzureServiceBusQueueResource queueResource,
-        ResourceCommandService commandService) : BackgroundService
+        ResourceCommandService commandService) : BackgroundService  where T : IResourceWithWaitSupport
     {
         private long _lastSequenceNumber;
 
